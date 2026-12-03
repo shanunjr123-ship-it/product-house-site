@@ -11,6 +11,7 @@ export const MIXER_GUIDES: Guide[] = [
   {
     slug: "truck-mixer-drum-rollers",
     date: DATE,
+    updated: "2026-12-03",
     cluster: "mixers",
     title: l(
       "رولات درام الخلاطة والرولمان: متى تُستبدل وكيف تحدد المقاس",
@@ -27,6 +28,10 @@ export const MIXER_GUIDES: Guide[] = [
     intro: l(
       "الرولات من القطع التي لا ينتبه لها أحد حتى يبدأ الدرام بإصدار صوت. هذا الدليل يساعدك على اكتشاف التلف مبكرًا وعلى طلب المقاس الصحيح من أول مرة.",
       "Rollers are the parts nobody notices until the drum starts to make a noise. This guide helps you spot wear early and order the right size the first time.",
+    ),
+    counter: l(
+      "مع رولات الدرام يأتي الصوت أولًا. صوت احتكاك أو طرق أثناء دوران الدرام هو الإشارة، والخطأ المعتاد هو الانتظار. قد يتضرر الرول المجاور أو مسار الدرام، وهذا أغلى من تبديل رول. أطلب صورة للرول القديم مع محوره والمقاسات الثلاثة الموجودة في اسمه. وإذا كان الصوت من جهة الدفع فقد يكون السبب المحرك الهيدروليكي وليس الرول.", // With drum rollers the sound comes first. A grinding or knocking sound while the drum turns is the signal, and the usual mistake is to wait. The neighbouring roller or the drum track can be damaged, and that costs more than replacing one roller. I ask for a photo of the old roller with its pin and the three measurements that are in its name. And if the sound comes from the drive end, the cause may be the hydraulic motor and not the roller.
+      "With drum rollers the noise comes first. A grinding or knocking sound while the drum turns is the signal, and the usual mistake is to wait. A neighbouring roller or the drum track can be damaged, which costs more than replacing one roller. I ask for a photo of the old roller with its pin and the three measurements in its name. And if the noise comes from the drive end, it may be the hydraulic motor and not the roller.",
     ),
     sections: [
       {
@@ -107,6 +112,7 @@ export const MIXER_GUIDES: Guide[] = [
   {
     slug: "batching-plant-spare-parts",
     date: DATE,
+    updated: "2026-12-03",
     cluster: "mixers",
     title: l(
       "قطع غيار محطات الخلط الخرسانية: ما الذي يتآكل وكيف تطلبه",
@@ -123,6 +129,10 @@ export const MIXER_GUIDES: Guide[] = [
     intro: l(
       "محطة الخلط تعمل في الغبار والإسمنت، فبعض قطعها تتآكل بحكم عملها. هذا الدليل يرتّب هذه القطع ويدلّك على أقسام الكتالوج المناسبة.",
       "A batching plant works in dust and cement, so some of its parts wear by design. This guide lists them and points you to the right catalogue sections.",
+    ),
+    counter: l(
+      "قطع المحطة هي التي لا أستطيع تخمينها. أحتاج صورتين من زاويتين مختلفتين، وماركة المحطة وموديلها وسنتها. وللهزّاز الكهربائي صورة لوحة المحرك فيها الجهد والقدرة والسرعة. وللسيور والرولات العرض والطول والمقاس بالمليمتر. وإذا لم تجد قطعتك في الكتالوج فأرسل الصورة على أي حال، فنحن نوفّر أيضًا قطعًا غير موجودة في الكتالوج.", // Plant parts are the ones I cannot guess. I need two photos from two different angles, and the plant's make, model and year. For an electric vibrator, a photo of the motor plate with the voltage, power and speed. For belts and rollers, the width, length and size in millimetres. And if you do not find your part in the catalogue, send the photo anyway, because we also source parts that are not in the catalogue.
+      "Plant parts are the ones I can't guess. I need two photos from different angles, and the plant's make, model and year. For an electric vibrator, a photo of the motor plate with voltage, power and speed. For belts and rollers, the width, length and size in millimetres. If your part isn't in the catalogue, send the photo anyway, because we also source parts that aren't listed.",
     ),
     sections: [
       {

@@ -12,6 +12,7 @@ export const BRAND_GUIDES: Guide[] = [
   {
     slug: "putzmeister-spare-parts-riyadh",
     date: DATE,
+    updated: "2026-12-03",
     cluster: "brands",
     title: l(
       "قطع غيار بوتزمايستر في الرياض: كيف تحدد موديل مضختك وتطلب القطعة الصحيحة",
@@ -28,6 +29,10 @@ export const BRAND_GUIDES: Guide[] = [
     intro: l(
       "مضخات بوتزمايستر منتشرة في الرياض، ولها موديلات وسلاسل كثيرة. نحن موزّع معتمد لبوتزمايستر، وأغلب الأخطاء التي نراها في الطلب سببها موديل غير محدد، لا قطعة غير موجودة.",
       "Putzmeister pumps are widespread in Riyadh and come in many models and series. We are an authorised Putzmeister distributor, and most ordering mistakes we see come from an unidentified model, not from a missing part.",
+    ),
+    counter: l(
+      "مع بوتزمايستر أبدأ بلوحة البيانات: الموديل والرقم التسلسلي والسنة. العلامات في أسماء قطعنا مثل Q60 وQ80 وQ90 وDuro 22 وErgonic تساعد، لكن إن لم تكن متأكدًا أي واحدة هي مضختك فأرسل الصورة بدل أن تخمّن. وإذا كان في كتالوج قطع آلتك رقم مرجعي فاذكره، فهو أدق من أي اسم.", // With Putzmeister I start with the data plate: the model, the serial number and the year. The marks in our part names such as Q60, Q80, Q90, Duro 22 and Ergonic help, but if you are not sure which one your pump is, send the photo instead of guessing. And if your machine's parts book has a reference number, quote it, because it is more exact than any name.
+      "With Putzmeister I start with the data plate: model, serial number and year. The series marks in our part names, like Q60, Q80, Q90, Duro 22 or Ergonic, help, but if you aren't sure which one your pump is, send the photo instead of guessing. If your parts book gives a reference number, quote it. It is more exact than any name.",
     ),
     sections: [
       {
@@ -98,6 +103,7 @@ export const BRAND_GUIDES: Guide[] = [
   {
     slug: "schwing-spare-parts-riyadh",
     date: DATE,
+    updated: "2026-12-03",
     cluster: "brands",
     title: l(
       "قطع غيار شوينج في الرياض: كيف تحدد القطعة وتطلبها من أول مرة",
@@ -114,6 +120,10 @@ export const BRAND_GUIDES: Guide[] = [
     intro: l(
       "قطع شوينج كثيرة المقاسات، والمقاس هو أهم معلومة في الطلب. هذا الدليل يوضح كيف تقرأ الأسماء وماذا ترسل.",
       "Schwing parts come in many sizes, and the size is the most important piece of information in an order. This guide shows how to read the names and what to send.",
+    ),
+    counter: l(
+      "مع شفينغ المقاس موجود في الاسم: Cutting Ring 210 وWearing Insert 230 وDelivery Cylinder 230X2100. طابقه مع مضختك قبل أن ترسل رسالتك. وإذا كانت المضخة قديمة فصوّر القطعة ولوحة البيانات معًا، لأن بعض القطع تغيّرت بين السنوات. والرقم بين القوسين مثل (10072694) هو الرقم المرجعي للشركة المصنّعة حيث يتوفر عندنا، فاذكره عند الطلب.", // With Schwing the size is in the name: Cutting Ring 210, Wearing Insert 230, Delivery Cylinder 230X2100. Match it to your pump before you send your message. If the pump is old, photograph the part and the data plate together, because some parts changed between years. And the number in brackets such as (10072694) is the maker's reference number where we have it, so quote it when you order.
+      "With Schwing the size is in the name: Cutting Ring 210, Wearing Insert 230, Delivery Cylinder 230X2100. Match it to your pump before you send the message. If the pump is old, photograph the part and the data plate together, because some parts changed between years. The number in brackets, like (10072694), is the maker's reference where we have it, so quote it when you order.",
     ),
     sections: [
       {
@@ -180,6 +190,7 @@ export const BRAND_GUIDES: Guide[] = [
   {
     slug: "choose-spare-parts-supplier-riyadh",
     date: DATE,
+    updated: "2026-12-03",
     cluster: "buying",
     title: l(
       "كيف تختار مورّد قطع غيار مضخات الخرسانة في الرياض: ثمانية أسئلة قبل أن تدفع",
@@ -196,6 +207,10 @@ export const BRAND_GUIDES: Guide[] = [
     intro: l(
       "القطعة الخطأ أو المتأخرة تكلّفك يوم توقف في الموقع. هذه الأسئلة تُظهر في دقائق إن كان المورّد يعرف ما يبيعه.",
       "The wrong or late part costs you a day of downtime on site. These questions show in minutes whether the supplier knows what it sells.",
+    ),
+    counter: l(
+      "سأقول شيئًا قد يبدو غريبًا من مورّد: احذر ممن يعطيك سعرًا دون أن يسأل عن آلتك، حتى نحن. عندما نطلب الماركة والموديل وصورة فهذا ليس لتأخيرك. القطعة الخاطئة تعني مشوارًا ثانيًا لك وإرجاعًا علينا. اسأل أي مورّد الأسئلة الثمانية في هذه الصفحة، ونحن نجيب عنها بالطريقة نفسها.", // I will say something that may sound strange from a supplier: be careful of anyone who gives you a price without asking about your machine, even us. When we ask for the make, the model and a photo, it is not to delay you. A wrong part means a second trip for you and a return for us. Ask any supplier the eight questions on this page, and we answer them the same way.
+      "I'll say something that may sound odd from a supplier: be careful with anyone who gives you a price without asking about your machine, us included. When we ask for the make, model and a photo, it isn't to slow you down. A wrong part means a second trip for you and a return for us. Ask any supplier the eight questions on this page. We answer them the same way.",
     ),
     sections: [
       {

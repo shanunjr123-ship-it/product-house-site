@@ -34,6 +34,9 @@ const T = {
     ask: "اسأل عن القطعة على واتساب", // Ask about the part on WhatsApp
     askMsg: (t: string) => `السلام عليكم، لدي سؤال بخصوص: ${t}`, // Peace be upon you, I have a question about: {t}
     published: "نُشر في", // Published
+    by: "بقلم", // By
+    counter: "ما نراه عند الكاونتر", // What we see at the counter
+    aboutAuthor: "عن الكاتب", // About the author
   },
   en: {
     index: "Blog",
@@ -51,6 +54,9 @@ const T = {
     ask: "Ask about the part on WhatsApp",
     askMsg: (t: string) => `Hello, I have a question about: ${t}`,
     published: "Published",
+    by: "By",
+    counter: "What we see at the counter",
+    aboutAuthor: "About the author",
   },
 } as const;
 
@@ -271,6 +277,11 @@ export function GuideView({ lang, slug }: { lang: Lang; slug: string }) {
   const url = abs(lang, `/guides/${g.slug}/`);
   const faq = g.faq.map((f) => ({ q: plain(f.q[lang]), a: plain(f.a[lang]) }));
   const shot = guidePhoto(g.slug);
+  const au = SITE.author;
+  const auName = lang === "ar" ? au.nameAr : au.nameEn;
+  const auRole = lang === "ar" ? au.roleAr : au.roleEn;
+  const auPlace = lang === "ar" ? au.placeAr : au.placeEn;
+  const orgName = lang === "ar" ? SITE.nameAr : SITE.nameEn;
 
   return (
     <article className="wrap pb-6 pt-4">
@@ -281,6 +292,11 @@ export function GuideView({ lang, slug }: { lang: Lang; slug: string }) {
           <Rich t={g.intro[lang]} lang={lang} />
         </p>
         <p className="mt-2 text-sm text-steel">
+          {t.by}{" "}
+          <a href="#g-author" className="font-medium text-brand underline decoration-[color:var(--color-brand)]/30 underline-offset-4 hover:decoration-[color:var(--color-brand)]">
+            {auName}
+          </a>
+          {" · "}
           {t.published} <time dateTime={g.date}>{date(g.date, lang)}</time>
           {g.updated && g.updated !== g.date && (
             <>
@@ -324,8 +340,16 @@ export function GuideView({ lang, slug }: { lang: Lang; slug: string }) {
           dateModified: g.updated ?? g.date,
           mainEntityOfPage: url,
           isPartOf: { "@type": "Blog", name: t.indexH1, url: abs(lang, "/guides/") },
-          author: { "@type": "Organization", name: lang === "ar" ? SITE.nameAr : SITE.nameEn, url: SITE.url },
-          publisher: { "@type": "Organization", name: lang === "ar" ? SITE.nameAr : SITE.nameEn, logo: { "@type": "ImageObject", url: `${SITE.url}/img/logo.png` } },
+          author: {
+            "@type": "Person",
+            name: auName,
+            jobTitle: auRole,
+            description: au.bio[lang],
+            image: `${SITE.url}${au.photoFull}`,
+            worksFor: { "@type": "Organization", name: orgName, url: SITE.url },
+            address: { "@type": "PostalAddress", addressLocality: "Riyadh", addressCountry: "SA" },
+          },
+          publisher: { "@type": "Organization", name: orgName, logo: { "@type": "ImageObject", url: `${SITE.url}/img/logo.png` } },
           image: shot ? `${SITE.url}${shot.lg}` : `${SITE.url}/img/og.jpg`,
         })}
       />
@@ -340,6 +364,16 @@ export function GuideView({ lang, slug }: { lang: Lang; slug: string }) {
           </section>
         ))}
       </div>
+
+      {g.counter && (
+        <aside aria-label={t.counter} className="surface mt-8 max-w-[70ch] rounded-[1.5rem] p-5 text-start">
+          <p className="text-sm font-semibold text-brand">{t.counter}</p>
+          <p className="mt-1.5 text-[1.0625rem] leading-relaxed">{g.counter[lang]}</p>
+          <p className="mt-2 text-sm text-steel">
+            — {auName}
+          </p>
+        </aside>
+      )}
 
       <div className="mt-8">
         <a href={waLink(t.askMsg(g.title[lang]))} target="_blank" rel="noopener noreferrer" className="btn btn-wa w-full sm:w-auto">
@@ -411,6 +445,24 @@ export function GuideView({ lang, slug }: { lang: Lang; slug: string }) {
             mainEntity: faq.map((it) => ({ "@type": "Question", name: it.q, acceptedAnswer: { "@type": "Answer", text: it.a } })),
           })}
         />
+      </section>
+
+      <section id="g-author" className="mt-10 scroll-mt-28" aria-labelledby="g-author-h">
+        <h2 id="g-author-h" className="h-display text-[clamp(1.4rem,3vw,1.9rem)]">
+          {t.aboutAuthor}
+        </h2>
+        <div className="surface mt-4 max-w-[70ch] rounded-[1.5rem] p-5 text-start">
+          <div className="flex items-center gap-4">
+            <img src={au.photo} alt={au.photoAlt[lang]} width={320} height={320} loading="lazy" decoding="async" className="size-20 shrink-0 rounded-full object-cover sm:size-24" />
+            <div>
+              <p className="text-lg font-semibold">{auName}</p>
+              <p className="text-sm text-steel">
+                {auRole} · {orgName} · {auPlace}
+              </p>
+            </div>
+          </div>
+          <p className="mt-4 leading-relaxed">{au.bio[lang]}</p>
+        </div>
       </section>
 
       <section className="mt-10" aria-labelledby="g-more">

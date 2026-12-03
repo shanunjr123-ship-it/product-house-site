@@ -13,6 +13,7 @@ export const PUMP_GUIDES: Guide[] = [
   {
     slug: "concrete-pump-parts-names",
     date: DATE,
+    updated: "2026-12-03",
     cluster: "pumps",
     title: l(
       "أجزاء مضخة الخرسانة وأسماؤها بالعربية والإنجليزية: دليل مبسّط",
@@ -29,6 +30,10 @@ export const PUMP_GUIDES: Guide[] = [
     intro: l(
       "حين تتصل بمورّد قطع غيار ويسألك «أي قطعة؟» تحتاج أن تعرف اسمها. هذا الدليل يجمع أسماء الأجزاء بالعربية والإنجليزية، لأن كتالوجات الشركات بالإنجليزية بينما الورش تتكلم بالعربية.",
       "When you call a parts supplier and they ask “which part?”, you need to know its name. This glossary gives the part names in Arabic and English, because maker catalogues are in English while workshops speak Arabic.",
+    ),
+    counter: l(
+      "الاسم يختلف من شخص لآخر والقطعة واحدة. هذا يقول لوحة التآكل، وذاك لوحة النظارة، وثالث يشير فقط إلى مخرج القادوس. لا يهمني أي اسم تستخدم. المهم أن أعرف مكان القطعة في المضخة وماركة المضخة وموديلها، والصورة تحسم الباقي. وإن كنت تعرف الاسم بالعربية فقط فلا مشكلة. الجدول في هذه الصفحة وُضع حتى نتكلم جميعًا عن القطعة نفسها.", // The name changes from person to person while the part is the same. One says wear plate, another says spectacle plate, a third just points at the hopper outlet. I do not mind which name you use. What matters is that I know where the part sits on the pump and the pump's make and model, and the photo settles the rest. If you only know the Arabic name, that is fine too. The table on this page is there so we are all talking about the same part.
+      "Names change from person to person while the part is the same. One says wear plate, another says spectacle plate, a third just points at the hopper outlet. I don't mind which name you use. What matters is where the part sits on the pump and the pump's make and model, and a photo settles the rest. If you only know the Arabic name, that is fine too. The table on this page is there so we are all talking about the same part.",
     ),
     sections: [
       {
@@ -115,6 +120,7 @@ export const PUMP_GUIDES: Guide[] = [
   {
     slug: "spectacle-plate-cutting-ring",
     date: DATE,
+    updated: "2026-12-03",
     cluster: "pumps",
     title: l(
       "لوحة النظارة وحلقة القطع: علامات التآكل ومتى تُستبدلان",
@@ -131,6 +137,10 @@ export const PUMP_GUIDES: Guide[] = [
     intro: l(
       "هاتان القطعتان صُمّمتا لتتآكلا حتى تحميا صمام S والقادوس. معرفة علامات تآكلهما توفّر عليك توقّف المضخة في الموقع.",
       "These two parts are made to wear so that they protect the S-valve and the hopper. Knowing the signs of wear saves you a pump stop on site.",
+    ),
+    counter: l(
+      "عندما يقول لي أحدهم إن اللوحة متآكلة، أول سؤال أسأله: كيف يبدو سطح الانزلاق؟ ما زال مستويًا، أم مقعّرًا في الوسط، أم عليه درجات؟ هذا يخبرني أكثر من كلمة «متآكلة». أرسل صورتين من الأمام للحلقة واللوحة، ومسطرة أو متر بجانبهما، مع ماركة المضخة وموديلها ورقمها التسلسلي. وإن أمكن اغسل الخرسانة قبل التصوير، فصورة لوحة مغطاة بالملاط لا تقول لنا شيئًا يُذكر.", // When someone tells me the plate is worn, the first thing I ask is what the sliding face looks like: still flat, dished in the middle, or stepped? That tells me more than the word "worn". Send two photos from the front of the ring and the plate, with a ruler or tape measure beside them, plus the pump's make, model and serial number. If you can, wash the concrete off before photographing; a photo of a plate covered in slurry tells us very little.
+      "When someone tells me the plate is worn, the first thing I ask is what the sliding face looks like: still flat, dished in the middle, or stepped? That tells me more than the word “worn”. Send two photos from the front of the ring and the plate, with a ruler or tape measure beside them, plus the pump's make, model and serial number. If you can, wash the concrete off before photographing. A photo of a plate covered in slurry tells us very little.",
     ),
     sections: [
       {
@@ -204,6 +214,7 @@ export const PUMP_GUIDES: Guide[] = [
   {
     slug: "hydraulic-oil-overheating-concrete-pump",
     date: DATE,
+    updated: "2026-12-03",
     cluster: "pumps",
     title: l(
       "ارتفاع حرارة زيت الهيدروليك في مضخة الخرسانة: الأسباب وما تفحصه أولًا",
@@ -220,6 +231,10 @@ export const PUMP_GUIDES: Guide[] = [
     intro: l(
       "زيت ساخن يعني فقدان تشحيم وعمرًا أقصر للأختام والمضخة. إذا ارتفعت حرارة الزيت في مضختك فهذا ترتيب الفحص الذي نوصي به، من الأرخص إلى الأغلى.",
       "Hot oil means weaker lubrication and a shorter life for seals and the pump. If the oil on your pump runs hot, this is the order we suggest checking, from cheapest to dearest.",
+    ),
+    counter: l(
+      "عندما يقول العميل إن حرارة الزيت مرتفعة، أول ما أسأله: هل نظر أحد إلى زعانف المبرّد؟ أحيانًا يطلب الشخص مضخة جديدة والمشكلة الحقيقية مبرّد ممتلئ بالغبار ورذاذ الخرسانة. افحص مستوى الزيت والمروحة قبل أي قطعة كبيرة. وإذا كانا سليمين نتكلم عن المضخة نفسها، وحينها أحتاج رمز الطراز المطبوع عليها.", // When a customer says the oil temperature is high, the first thing I ask is: has anyone looked at the cooler fins? Sometimes a person asks for a new pump when the real problem is a cooler packed with dust and concrete spray. Check the oil level and the fan before any big part. If both are fine, we talk about the pump itself, and then I need the type code printed on it.
+      "When a customer says the oil is running hot, the first thing I ask is whether anyone has looked at the cooler fins. Sometimes a person asks for a new pump when the real problem is a cooler packed with dust and concrete spray. Check the oil level and the fan before any big part. If both are fine, we talk about the pump itself, and then I need the type code printed on it.",
     ),
     sections: [
       {
@@ -297,6 +312,7 @@ export const PUMP_GUIDES: Guide[] = [
   {
     slug: "concrete-pump-slow-weak-output",
     date: DATE,
+    updated: "2026-12-03",
     cluster: "pumps",
     title: l(
       "مضخة الخرسانة بطيئة أو ضعيفة الضخ: الأسباب المحتملة وما تفحصه",
@@ -313,6 +329,10 @@ export const PUMP_GUIDES: Guide[] = [
     intro: l(
       "«المضخة ضعيفة» وصف يناسب عشرة أسباب مختلفة. هذا الدليل يربط كل عَرَض بسببه المحتمل حتى لا تدفع ثمن قطعة لا تحتاجها.",
       "“The pump is weak” fits ten different causes. This guide ties each symptom to its likely cause so you do not pay for a part you do not need.",
+    ),
+    counter: l(
+      "«المضخة ضعيفة» من أكثر الرسائل التي تصلنا، وفي كثير من الأحيان لا تكون المشكلة في المضخة. أسأل أولًا عن ثلاثة أشياء: حالة الخرسانة، وطول خط الضخ، وهل هناك ملاط يتسرّب عند اللوحة. أما المضخة الهيدروليكية التي تحتاج إلى فحص حقيقي فمكانها ورشة فيها أجهزة قياس الضغط. وبعد ذلك نحدد القطعة البديلة من رمز الطراز المطبوع عليها.", // "The pump is weak" is one of the most common messages we get, and often the problem is not the pump. I first ask about three things: the condition of the concrete, the length of the delivery line, and whether slurry is leaking at the plate. A hydraulic pump that needs a real test belongs in a workshop with pressure gauges. After that we identify the replacement part from the type code printed on it.
+      "“The pump is weak” is one of the most common messages we get, and often the problem isn't the pump. I ask about three things first: how the concrete behaves, how long the delivery line is, and whether slurry is leaking at the plate. A hydraulic pump that needs a real test belongs in a workshop with pressure gauges. After that we identify the replacement from the type code printed on it.",
     ),
     sections: [
       {
@@ -382,6 +402,7 @@ export const PUMP_GUIDES: Guide[] = [
   {
     slug: "concrete-pump-maintenance-checklist",
     date: DATE,
+    updated: "2026-12-03",
     cluster: "pumps",
     title: l(
       "قائمة صيانة مضخة الخرسانة: ما تفحصه بعد كل ضخ ويوميًا ودوريًا",
@@ -398,6 +419,10 @@ export const PUMP_GUIDES: Guide[] = [
     intro: l(
       "أغلب الأعطال المكلفة تبدأ بإهمال صغير: خرسانة تجفّ في القادوس، أو فلتر لم يُغيّر، أو ماء متسخ في صندوق الماء. هذه قائمة تُطبع وتُعلّق في الورشة.",
       "Most expensive breakdowns start with a small neglect: concrete setting in the hopper, a filter not changed, or dirty water in the water box. This is a list to print and hang in the workshop.",
+    ),
+    counter: l(
+      "القطعة التي توقف المضخة في الموقع غالبًا قطعة رخيصة: فلتر أو طقم أختام أو ملف أو خرطوم. ويوم توقف المضخة يكلّف أكثر منها كلها، لذلك أنصح الورش بأن يحتفظوا بعدد منها على الرف. والشيء الثاني الذي أكرره هو غسل القادوس والخط قبل أن تتصلّب الخرسانة. هذا أرخص بند في القائمة، والخرسانة المتصلّبة تتلف قطعًا كانت ستعيش أطول. أما مواعيد تغيير الزيت والفلاتر فاتّبع دليل الآلة، وليس كلامي ولا أي موقع.", // The part that stops a pump on site is usually a cheap one: a filter, a seal kit, a coil or a hose. And a day of the pump standing costs more than all of them, so I advise workshops to keep a few on the shelf. The second thing I repeat is to wash the hopper and the line before the concrete sets. It is the cheapest item on the list, and hardened concrete ruins parts that would have lasted longer. For oil and filter change intervals, follow the machine's manual, not my words or any website.
+      "The part that stops a pump on site is usually a cheap one: a filter, a seal kit, a coil, a hose. A day of the pump standing costs more than all of them, so I tell workshops to keep a few on the shelf. The other thing I repeat is to wash the hopper and the line before the concrete sets. It is the cheapest job on this list, and hardened concrete damages parts that would otherwise last. For oil and filter intervals, follow your machine's manual, not me or any website.",
     ),
     sections: [
       {
@@ -478,6 +503,7 @@ export const PUMP_GUIDES: Guide[] = [
   {
     slug: "hydraulic-filters-concrete-pump",
     date: DATE,
+    updated: "2026-12-03",
     cluster: "pumps",
     title: l(
       "فلاتر الهيدروليك في مضخة الخرسانة: الأنواع ومتى تُستبدل وكيف تطلبها",
@@ -494,6 +520,10 @@ export const PUMP_GUIDES: Guide[] = [
     intro: l(
       "التلوّث هو أحد أبرز أسباب تلف المضخات والصمامات الهيدروليكية، والفلتر أرخص حماية لها.",
       "Contamination is one of the main reasons hydraulic pumps and valves fail, and the filter is the cheapest protection they have.",
+    ),
+    counter: l(
+      "فلترَان قد يبدوان متطابقين ويختلفان في درجة الترشيح أو في الوصلات. لذلك أطلب دائمًا صورة للرقم المطبوع على الغلاف أو الملصق، وليس صورة الفلتر وحدها. وإذا تلفت مضخة أو محرك هيدروليكي فبدّل الفلاتر وافحص الزيت قبل تركيب القطعة الجديدة، وإلا فإن الشوائب نفسها ستتلف القطعة الجديدة.", // Two filters can look identical and still differ in filtration rating or in the connections. So I always ask for a photo of the number printed on the housing or the label, not just a photo of the filter. And if a hydraulic pump or motor has failed, change the filters and check the oil before fitting the new part, otherwise the same debris will damage the new part.
+      "Two filters can look identical and still differ in filtration rating or in the connections. So I always ask for a photo of the number printed on the housing or the label, not just the filter itself. And if a hydraulic pump or motor has failed, change the filters and check the oil before fitting the new part, otherwise the same debris damages it again.",
     ),
     sections: [
       {
@@ -564,6 +594,7 @@ export const PUMP_GUIDES: Guide[] = [
   {
     slug: "delivery-pipes-elbows-couplings",
     date: DATE,
+    updated: "2026-12-03",
     cluster: "pumps",
     title: l(
       "أنابيب الضخ والأكواع والوصلات وخرطوم النهاية: كيف تختار وتفحص",
@@ -580,6 +611,10 @@ export const PUMP_GUIDES: Guide[] = [
     intro: l(
       "خط الضخ هو الجزء الذي يلامس الخرسانة طوال المسافة، ولذلك يتآكل في أماكن لا تراها. هذا الدليل يوضح كيف تقيس وتطلب وتفحص.",
       "The delivery line touches the concrete along its whole length, so it wears in places you cannot see. This guide shows how to measure, order and inspect.",
+    ),
+    counter: l(
+      "الأنابيب أكثر قطعة يثق بها الناس، وهي التي يجب أن يثقوا بها أقل، لأن الجدار يرقّ من الداخل والمظهر الخارجي سليم. عندما يرسل لي أحدهم صورة أنبوب يبدو جيدًا أسأله: متى قِيس سُمك الجدار آخر مرة؟ وفي الوصلات أطلب صورة للطرفين، لأن القطر ونوع الوصلة وسُمك الجدار هي مواضع الخطأ في الطلبات. ولا تقف بجانب الخط أثناء الضخ.", // Pipes are the part people trust most, and the one they should trust least, because the wall thins from the inside while the outside looks fine. When someone sends me a photo of a pipe that looks good, I ask: when was the wall thickness last measured? For couplings I ask for a photo of both ends, because the diameter, the coupling type and the wall thickness are where orders go wrong. And do not stand beside the line while pumping.
+      "Pipes are the part people trust most and should trust least, because the wall thins from the inside while the outside looks fine. When someone sends me a photo of a pipe that looks good, I ask when the wall thickness was last measured. For couplings I ask for a photo of both ends, because diameter, coupling type and wall thickness are where orders go wrong. And please don't stand beside the line while the pump is running.",
     ),
     sections: [
       {
@@ -650,6 +685,7 @@ export const PUMP_GUIDES: Guide[] = [
   {
     slug: "hydraulic-pump-motor-codes",
     date: DATE,
+    updated: "2026-12-03",
     cluster: "pumps",
     title: l(
       "رموز المضخات والمحركات الهيدروليكية: كيف تقرأ A10VO وA2FO وA4VTG",
@@ -666,6 +702,10 @@ export const PUMP_GUIDES: Guide[] = [
     intro: l(
       "مضخات ومحركات الهيدروليك في مضخات الخرسانة والخلاطات كثيرًا ما تكون من عائلات رموز معروفة. فهم الرمز يجنّبك طلب قطعة بحجم أو اتجاه خطأ.",
       "The hydraulic pumps and motors in concrete pumps and mixers often come from well-known code families. Understanding the code saves you from ordering the wrong size or direction.",
+    ),
+    counter: l(
+      "الخطأ السهل في هذه المضخات هو الطلب بالاسم المختصر مثل A10VO28. هذا يعطي المقاس فقط، والمقاس لا يكفي: اتجاه الدوران (R أو L) والحروف بعده هي التي تقرر هل تركّب المضخة أم لا. لذلك أطلب صورة للوحة كاملة. وإذا كانت المضخة ساخنة أو ضعيفة فقط، فافحص المبرّد والزيت والفلاتر قبل أن تشتري مضخة. المضخة الجديدة على نظام فيه العطل نفسه ستعاني من المشكلة نفسها.", // The easy mistake with these pumps is ordering by the short name such as A10VO28. That gives the size only, and the size is not enough: the direction of rotation (R or L) and the letters after it decide whether the pump can be fitted or not. So I ask for a photo of the whole plate. And if the pump is only hot or weak, check the cooler, the oil and the filters before you buy a pump. A new pump on a system with the same fault will suffer from the same problem.
+      "The easy mistake with these pumps is ordering by the short name, like A10VO28. That gives the size, and the size is not enough: the direction (R or L) and the letters after it decide whether the pump fits. So I ask for the whole plate in one photo. And if the pump is only hot or weak, check the cooler, the oil and the filters before you buy a pump. A new pump on a system with the same fault will have the same problem.",
     ),
     sections: [
       {

@@ -24,6 +24,8 @@ export type Guide = {
   /** The short answer to the question in the title: 40-60 words, self-contained. Shown in a box under the heading. */
   answer: L;
   intro: L;
+  /** First-person note from the author, from the shop counter. Shown in a box before the WhatsApp button. Optional. */
+  counter?: L;
   sections: Section[];
   /** Real catalogue parts shown as examples under the guide. */
   codes: string[];
@@ -40,6 +42,7 @@ const BASE_GUIDES: Guide[] = [
   {
     slug: "find-part-number",
     date: "2026-11-06",
+    updated: "2026-12-03",
     cluster: "buying",
     title: {
       ar: "كيف تعرف رقم قطعة غيار مضخة الخرسانة", // How to find the part number of a concrete pump spare part
@@ -56,6 +59,10 @@ const BASE_GUIDES: Guide[] = [
     intro: {
       ar: "رقم القطعة الصحيح يوفّر عليك طلبًا خاطئًا ورحلة ثانية. هذا الدليل يوضح أين تبحث عن الرقم على مضخة الخرسانة أو شاحنة الخلاطة أو محطة الخلط، وماذا تفعل إذا لم تجده.", // The right part number saves you a wrong order and a second trip. This guide shows where to look for the number on a concrete pump, truck mixer or batching plant, and what to do if you cannot find it.
       en: "The right part number saves you a wrong order and a second trip. This guide shows where to look for the number on a concrete pump, truck mixer or batching plant, and what to do if you cannot find it.",
+    },
+    counter: {
+      ar: "أغلب من يراسلنا لا يعرف رقم القطعة. يرسل صورة للقطعة القديمة وعليها زيت وخرسانة، وهذا يكفي لنبدأ. الشيء الذي أطلبه دائمًا هو لوحة بيانات الآلة، لأن الرقم التسلسلي يخبرني أي نسخة من القطعة تحتاجها. حلقات O أعرفها غالبًا من المقاس، والمحامل من الرقم المنقوش على الحلقة. أما المضخة الهيدروليكية فلا أستطيع تحديدها بالتخمين، فأرسل لي صورة لوحتها ولا تخمّن.", // Most people who message us do not know the part number. They send a photo of the old part with oil and concrete on it, and that is enough to start. What I always ask for is the machine's data plate, because the serial number tells me which version of the part you need. O-rings I can usually tell from the size, bearings from the number stamped on the ring. A hydraulic pump I cannot identify by guessing, so send me a photo of its plate and do not guess.
+      en: "Most people who message us don't know the part number. They send a photo of the old part with oil and concrete on it, and that is enough to start. What I always ask for is the machine's data plate, because the serial number tells me which version of the part you need. O-rings I can usually tell from the size, bearings from the number stamped on the ring. A hydraulic pump I can't identify by guessing, so send me a photo of its plate and don't guess.",
     },
     sections: [
       {
@@ -123,6 +130,25 @@ const BASE_GUIDES: Guide[] = [
               },
             ],
           },
+          {
+            p: {
+              ar: "ملخص حسب نوع القطعة:", // Summary by part type:
+              en: "Summary by part type:",
+            },
+          },
+          {
+            table: {
+              head: [{ ar: "القطعة", /* Part */ en: "Part" }, { ar: "أين الرقم", /* Where the number is */ en: "Where the number is" }, { ar: "إذا لم يوجد رقم", /* If there is no number */ en: "If there is no number" }],
+              rows: [
+                [{ ar: "المحامل (الرولمان)", /* Bearings */ en: "Bearings" }, { ar: "على الجانب من الحلقة، بجانب شعار الشركة المصنّعة", /* On the side face of the ring, next to the maker's mark */ en: "On the side face of the ring, next to the maker's mark" }, { ar: "القطر الداخلي والقطر الخارجي والعرض بالملّيمتر", /* Inner diameter, outer diameter and width in millimetres */ en: "Inner diameter, outer diameter and width in millimetres" }],
+                [{ ar: "المضخات والمحركات الهيدروليكية", /* Hydraulic pumps and motors */ en: "Hydraulic pumps and motors" }, { ar: "لوحة صغيرة على الجسم فيها رمز الطراز، مثل A10VO28", /* A small plate on the housing with the type code, such as A10VO28 */ en: "A small plate on the housing with the type code, such as A10VO28" }, { ar: "أرسل صورة اللوحة. [كيف تقرأ الرموز](/guides/hydraulic-pump-motor-codes/)", /* Send a photo of the plate. [How to read the codes](/guides/hydraulic-pump-motor-codes/) */ en: "Send a photo of the plate. [How to read the codes](/guides/hydraulic-pump-motor-codes/)" }],
+                [{ ar: "الفلاتر", /* Filters */ en: "Filters" }, { ar: "على الغلاف أو على الملصق", /* On the housing or on the label */ en: "On the housing or on the label" }, { ar: "أرسل صورة الملصق والفلتر. [دليل فلاتر الهيدروليك](/guides/hydraulic-filters-concrete-pump/)", /* Send a photo of the label and the filter. [Hydraulic filters guide](/guides/hydraulic-filters-concrete-pump/) */ en: "Send a photo of the label and the filter. [Hydraulic filters guide](/guides/hydraulic-filters-concrete-pump/)" }],
+                [{ ar: "لوحة التآكل وحلقة القطع والأكواع", /* Wear plate, cutting ring and elbows */ en: "Wear plate, cutting ring and elbows" }, { ar: "قد يكون عليها رقم منقوش", /* There may be a stamped number */ en: "There may be a stamped number" }, { ar: "القطر الاسمي والطول، أو كتالوج الآلة. [لوحة النظارة وحلقة القطع](/guides/spectacle-plate-cutting-ring/)", /* Nominal diameter and length, or the machine's parts book. [Spectacle plate and cutting ring](/guides/spectacle-plate-cutting-ring/) */ en: "Nominal diameter and length, or the machine's parts book. [Spectacle plate and cutting ring](/guides/spectacle-plate-cutting-ring/)" }],
+                [{ ar: "حلقات O والأختام", /* O-rings and seals */ en: "O-rings and seals" }, { ar: "تُعرَّف عادةً بمقاسها لا برقم", /* Usually identified by size rather than by a number */ en: "Usually identified by size rather than by a number" }, { ar: "القطر الداخلي × سُمك المقطع بالملّيمتر. [الأختام](/category/seals/)", /* Inner diameter × cross-section in millimetres. [Seals](/category/seals/) */ en: "Inner diameter × cross-section in millimetres. [Seals](/category/seals/)" }],
+                [{ ar: "أنابيب الضخ والأكواع والخراطيم", /* Delivery pipes, elbows and hoses */ en: "Delivery pipes, elbows and hoses" }, { ar: "تُعرَّف عادةً بالقطر ونوع الوصلة", /* Usually identified by diameter and coupling type */ en: "Usually identified by diameter and coupling type" }, { ar: "القطر الاسمي وسُمك الجدار والطول ونوع الوصلة. [أنابيب الضخ والأكواع والوصلات](/guides/delivery-pipes-elbows-couplings/)", /* Nominal size, wall thickness, length and coupling type. [Delivery pipes, elbows and couplings](/guides/delivery-pipes-elbows-couplings/) */ en: "Nominal size, wall thickness, length and coupling type. [Delivery pipes, elbows and couplings](/guides/delivery-pipes-elbows-couplings/)" }],
+              ],
+            },
+          },
         ],
       },
       {
@@ -130,8 +156,8 @@ const BASE_GUIDES: Guide[] = [
         body: [
           {
             p: {
-              ar: "لكل قطعة في موقعنا رقم خاص بنا (مثل 201010-064)، وحيث يتوفر نعرض أيضًا الرقم المرجعي (OEM) الخاص بالشركة المصنّعة للآلة. صندوق البحث في الكتالوج يقبل أيًّا منهما أو الاسم.", // Every part on our site has our own code (such as 201010-064) and, where we have it, the OEM reference number of the machine maker. The catalogue search box accepts either one, or the name.
-              en: "Every part on our site has our own code (such as 201010-064) and, where we have it, the OEM reference number of the machine maker. The catalogue search box accepts either one, or the name.",
+              ar: "لكل قطعة في موقعنا رقم خاص بنا (مثل 201010-064)، وحيث يتوفر نعرض أيضًا الرقم المرجعي (OEM) الخاص بالشركة المصنّعة للآلة. صندوق البحث في [الكتالوج](/catalog/) يقبل أيًّا منهما أو الاسم.", // Every part on our site has our own code (such as 201010-064) and, where we have it, the OEM reference number of the machine maker. The catalogue search box accepts either one, or the name.
+              en: "Every part on our site has our own code (such as 201010-064) and, where we have it, the OEM reference number of the machine maker. The [catalogue](/catalog/) search box accepts either one, or the name.",
             },
           },
         ],
@@ -150,8 +176,8 @@ const BASE_GUIDES: Guide[] = [
           },
           {
             p: {
-              ar: `أرسلها على واتساب ${wa} ونحدد لك القطعة المناسبة ونرد عليك بالسعر والتوفر.`, // Send them on WhatsApp and we identify the right part and reply with price and availability.
-              en: `Send them on WhatsApp at ${wa} and we identify the right part and reply with the price and availability.`,
+              ar: `أرسلها على واتساب ${wa} ونحدد لك القطعة المناسبة ونرد عليك بالسعر والتوفر. أو أضف القطع إلى [قائمة طلب السعر](/quote/) وأرسلها في رسالة واحدة.`, // Send them on WhatsApp and we identify the right part and reply with price and availability. Or add the parts to the price-request list and send them in one message.
+              en: `Send them on WhatsApp at ${wa} and we identify the right part and reply with the price and availability. Or add the parts to the [price-request list](/quote/) and send them in one message.`,
             },
           },
         ],
@@ -174,6 +200,27 @@ const BASE_GUIDES: Guide[] = [
           en: "The catalogue code is our own number for each part. The OEM reference number is the machine maker's number, shown where we have it.",
         },
       },
+      {
+        q: { ar: "هل أقدر أطلب بالصور فقط؟", /* Can I order with photos only? */ en: "Can I order with photos only?" },
+        a: {
+          ar: "نعم، أرسل صورة لوحة البيانات وصورتين للقطعة القديمة من زاويتين، ونحدد لك القطعة المناسبة ونرد عليك بالسعر والتوفر. وإذا لم تناسب آلتك يمكنك إرجاعها أو استبدالها.", // Yes. Send a photo of the data plate and two photos of the old part from different angles. We identify the right part and reply with the price and availability. If it does not fit your machine you can return or exchange it.
+          en: "Yes. Send a photo of the data plate and two photos of the old part from different angles. We identify the right part and reply with the price and availability. If it does not fit your machine you can return or exchange it.",
+        },
+      },
+      {
+        q: { ar: "أي رقم في لوحة البيانات يحدد نسخة القطعة؟", /* Which number on the data plate settles the version of a part? */ en: "Which number on the data plate settles the version of a part?" },
+        a: {
+          ar: "الرقم التسلسلي. كثير من القطع تختلف بين سنوات الموديل، لذلك أرسل الماركة والموديل والرقم التسلسلي معًا.", // The serial number. Many parts differ between model years, so send the make, model and serial number together.
+          en: "The serial number. Many parts differ between model years, so send the make, model and serial number together.",
+        },
+      },
+      {
+        q: { ar: "ماذا يعني «O Ring 235X5»؟", /* What does “O Ring 235X5” mean? */ en: "What does “O Ring 235X5” mean?" },
+        a: {
+          ar: "قطر داخلي 235 مم وسُمك مقطع 5 مم.", // 235 mm inside diameter and 5 mm cross-section thickness.
+          en: "235 mm inside diameter and 5 mm cross-section thickness.",
+        },
+      },
     ],
   },
 
@@ -181,6 +228,7 @@ const BASE_GUIDES: Guide[] = [
   {
     slug: "pump-wear-parts",
     date: "2026-11-06",
+    updated: "2026-12-03",
     cluster: "pumps",
     title: {
       ar: "قطع التآكل في مضخة الخرسانة: ماذا يتآكل ومتى تُستبدل", // Concrete pump wear parts: what wears out and when to replace it
@@ -197,6 +245,10 @@ const BASE_GUIDES: Guide[] = [
     intro: {
       ar: "الخرسانة مادة كاشطة، وبعض قطع المضخة تتآكل بحكم عملها. معرفة هذه القطع وعلامات تآكلها تساعدك على الاستبدال قبل أن تتوقف المضخة في الموقع.", // Concrete is abrasive, and some pump parts wear out by design. Knowing these parts and the signs of wear helps you replace them before the pump stops on site.
       en: "Concrete is abrasive, and some pump parts wear out by design. Knowing these parts and the signs of wear helps you replace them before the pump stops on site.",
+    },
+    counter: {
+      ar: "سؤال يتكرر كثيرًا من أصحاب المضخات: هل يلزم فعلًا تبديل حلقة القطع مع اللوحة؟ نعم. الحلقة المتآكلة تأكل اللوحة الجديدة، ويعود التسرب نفسه عند مخرج القادوس بعد وقت قصير. لذلك إذا قال لي أحدهم إن المضخة تسرّب من هناك أطلب صورة للوحة والحلقة معًا. وفي أغلب الأحيان تُظهر الصورة وحدها ما الذي تآكل.", // A question that comes up a lot from pump owners: do I really have to change the cutting ring along with the plate? Yes. A worn ring wears out the new plate, and the same leak comes back at the hopper outlet after a short time. So when someone tells me the pump leaks there, I ask for a photo of the plate and the ring together. Most of the time the photo alone shows what has worn.
+      en: "A question that comes up a lot from pump owners: do I really have to change the cutting ring along with the plate? Yes. A worn ring wears out the new plate, and the same leak comes back at the hopper outlet after a short time. So when someone tells me the pump leaks there, I ask for a photo of the plate and the ring together. Most of the time the photo alone shows what has worn.",
     },
     sections: [
       {
@@ -216,8 +268,8 @@ const BASE_GUIDES: Guide[] = [
           {
             ul: [
               {
-                ar: "لوحة النظارة (لوحة التآكل) وحلقة القطع: تُستبدلان عادةً معًا.", // Spectacle plate (wear plate) and cutting ring: normally replaced together.
-                en: "Spectacle plate (wear plate) and cutting ring: normally replaced together.",
+                ar: "لوحة النظارة (لوحة التآكل) وحلقة القطع: تُستبدلان عادةً معًا. التفاصيل في [لوحة النظارة وحلقة القطع](/guides/spectacle-plate-cutting-ring/).", // Spectacle plate (wear plate) and cutting ring: normally replaced together. Details in the spectacle plate and cutting ring guide.
+                en: "Spectacle plate (wear plate) and cutting ring: normally replaced together. See [spectacle plate and cutting ring](/guides/spectacle-plate-cutting-ring/).",
               },
               {
                 ar: "صمام S: يتآكل من الداخل بمرور الخرسانة، ويُفحص سُمك جداره.", // S-valve: wears from the inside as concrete passes through; check the wall thickness.
@@ -228,14 +280,27 @@ const BASE_GUIDES: Guide[] = [
                 en: "Delivery pistons, their rubber rings and the delivery cylinders: the rings wear and scoring appears on the cylinder wall.",
               },
               {
-                ar: "أنابيب الضخ والأكواع وخرطوم النهاية: يرقّ الجدار أكثر عند الأكواع، ويتآكل خرطوم النهاية عند طرف التفريغ.", // Delivery pipes, elbows and the end hose: the wall thins most at the bends, and the end hose wears at the discharge end.
-                en: "Delivery pipes, elbows and the end hose: the wall thins most at the bends, and the end hose wears at the discharge end.",
+                ar: "أنابيب الضخ والأكواع وخرطوم النهاية: يرقّ الجدار أكثر عند الأكواع، ويتآكل خرطوم النهاية عند طرف التفريغ. التفاصيل في [أنابيب الضخ والأكواع والوصلات](/guides/delivery-pipes-elbows-couplings/).", // Delivery pipes, elbows and the end hose: the wall thins most at the bends, and the end hose wears at the discharge end. Details in the delivery pipes, elbows and couplings guide.
+                en: "Delivery pipes, elbows and the end hose: the wall thins most at the bends, and the end hose wears at the discharge end. See [delivery pipes, elbows and couplings](/guides/delivery-pipes-elbows-couplings/).",
               },
               {
                 ar: "الأختام والمحامل في المقلّب ومفصل صمام S والأسطوانات الهيدروليكية.", // Seals and bearings in the agitator, the S-valve swing joint and the hydraulic cylinders.
                 en: "Seals and bearings in the agitator, the S-valve swing joint and the hydraulic cylinders.",
               },
             ],
+          },
+          {
+            table: {
+              head: [{ ar: "القطعة", /* Part */ en: "Part" }, { ar: "علامة التآكل", /* Sign of wear */ en: "Sign of wear" }, { ar: "افحصها أو بدّلها معها", /* Check or replace with it */ en: "Check or replace with it" }],
+              rows: [
+                [{ ar: "لوحة النظارة", /* Spectacle plate */ en: "Spectacle plate" }, { ar: "تسرب ملاط حول مخرج القادوس، أو خدوش على سطح الانزلاق", /* Slurry leaking around the hopper outlet, or scoring on the sliding surface */ en: "Slurry leaking around the hopper outlet, or scoring on the sliding surface" }, { ar: "حلقة القطع", /* The cutting ring */ en: "The cutting ring" }],
+                [{ ar: "حلقة القطع", /* Cutting ring */ en: "Cutting ring" }, { ar: "تسرب حول مخرج القادوس، والحلقة المتآكلة تتلف اللوحة", /* Leaking around the hopper outlet; a worn ring damages the plate */ en: "Leaking around the hopper outlet; a worn ring damages the plate" }, { ar: "لوحة النظارة", /* The spectacle plate */ en: "The spectacle plate" }],
+                [{ ar: "صمام S", /* S-valve */ en: "S-valve" }, { ar: "حركة خشنة أو متقطعة، صوت احتكاك، جدار رقيق", /* Rough or jerky swing, grinding noise, thin wall */ en: "Rough or jerky swing, grinding noise, thin wall" }, { ar: "أختام ومحامل مفصل صمام S", /* The seals and bearings of the S-valve swing joint */ en: "The seals and bearings of the S-valve swing joint" }],
+                [{ ar: "حلقات المكبس", /* Piston rings */ en: "Piston rings" }, { ar: "ماء حوض الماء يصير عكرًا أو رماديًا", /* Water in the water box turns cloudy or grey */ en: "Water in the water box turns cloudy or grey" }, { ar: "حلقات المكبسين معًا", /* The rings of both pistons */ en: "The rings of both pistons" }],
+                [{ ar: "أسطوانات الضخ", /* Delivery cylinders */ en: "Delivery cylinders" }, { ar: "خدوش أو أخاديد على الجدار", /* Scores or grooves on the wall */ en: "Scores or grooves on the wall" }, { ar: "حلقات المكبس", /* The piston rings */ en: "The piston rings" }],
+                [{ ar: "الأنابيب والأكواع", /* Pipes and elbows */ en: "Pipes and elbows" }, { ar: "نقاط رقيقة أو انتفاخ أو تسرب، ويرقّ الجدار أكثر عند الأكواع", /* Thin spots, bulges or leaks; the wall thins most at the bends */ en: "Thin spots, bulges or leaks; the wall thins most at the bends" }, { ar: "افحص كل الأكواع وخرطوم النهاية", /* Check every elbow and the end hose */ en: "Check every elbow and the end hose" }],
+              ],
+            },
           },
         ],
       },
@@ -252,6 +317,12 @@ const BASE_GUIDES: Guide[] = [
               { ar: "أنابيب أو أكواع بها نقاط رقيقة أو انتفاخ أو تسرب.", /* Pipes or elbows with thin spots, bulges or leaks. */ en: "Pipes or elbows with thin spots, bulges or leaks." },
             ],
           },
+          {
+            p: {
+              ar: "بعض هذه العلامات لها أسباب أخرى أيضًا. للفحص خطوة بخطوة راجع [مضخة الخرسانة بطيئة أو ضعيفة الضخ](/guides/concrete-pump-slow-weak-output/).", // Several of these signs have other causes too. For a step-by-step check, see [concrete pump slow or weak output](/guides/concrete-pump-slow-weak-output/).
+              en: "Several of these signs have other causes too. For a step-by-step check, see [concrete pump slow or weak output](/guides/concrete-pump-slow-weak-output/).",
+            },
+          },
         ],
       },
       {
@@ -267,8 +338,8 @@ const BASE_GUIDES: Guide[] = [
           },
           {
             p: {
-              ar: "عمر القطعة يختلف كثيرًا حسب هذه العوامل، لذلك نفضّل الفحص الدوري على الاعتماد على عدد ساعات ثابت.", // Part life varies a lot with these factors, so regular inspection is better than relying on a fixed number of hours.
-              en: "Part life varies a lot with these factors, so regular inspection is better than relying on a fixed number of hours.",
+              ar: "عمر القطعة يختلف كثيرًا حسب هذه العوامل، لذلك نفضّل الفحص الدوري على الاعتماد على عدد ساعات ثابت. راجع [قائمة صيانة مضخة الخرسانة](/guides/concrete-pump-maintenance-checklist/) لتعرف ما تفحصه ومتى.", // Part life varies a lot with these factors, so regular inspection is better than relying on a fixed number of hours. See the concrete pump maintenance checklist for what to check and when.
+              en: "Part life varies a lot with these factors, so regular inspection is better than relying on a fixed number of hours. The [maintenance checklist](/guides/concrete-pump-maintenance-checklist/) shows what to check and when.",
             },
           },
         ],
@@ -285,8 +356,8 @@ const BASE_GUIDES: Guide[] = [
           },
           {
             p: {
-              ar: `أرسل أرقام القطع أو صورها على واتساب ${wa} لنرد عليك بالسعر والتوفر.`, // Send the part numbers or photos on WhatsApp and we reply with price and availability.
-              en: `Send the part numbers or photos on WhatsApp at ${wa} and we reply with the price and availability.`,
+              ar: `أرسل أرقام القطع أو صورها على واتساب ${wa} لنرد عليك بالسعر والتوفر. تصفّح [قطع التآكل](/category/wear/) في الكتالوج.`, // Send the part numbers or photos on WhatsApp and we reply with price and availability. Browse the wear parts in the catalogue.
+              en: `Send the part numbers or photos on WhatsApp at ${wa} and we reply with the price and availability. Browse the [wear parts](/category/wear/) in the catalogue.`,
             },
           },
         ],
@@ -309,6 +380,27 @@ const BASE_GUIDES: Guide[] = [
           en: "If the water box water turns cloudy or grey, cement is getting past the rings. That is a sign of wear.",
         },
       },
+      {
+        q: { ar: "ما أول ما يتآكل في مضخة الخرسانة؟", /* What wears out first in a concrete pump? */ en: "What wears out first in a concrete pump?" },
+        a: {
+          ar: "لوحة النظارة وحلقة القطع هما أكثر القطع احتكاكًا، لأن صمام S يختم عليهما أثناء حركته.", // The spectacle plate and cutting ring take the most rubbing, because the S-valve seals against them as it moves.
+          en: "The spectacle plate and cutting ring take the most rubbing, because the S-valve seals against them as it moves.",
+        },
+      },
+      {
+        q: { ar: "كم ساعة تعمل لوحة النظارة قبل الاستبدال؟", /* How many hours does a spectacle plate last? */ en: "How many hours does a spectacle plate last?" },
+        a: {
+          ar: "لا يوجد رقم ثابت. يختلف العمر حسب الخلطة وضغط الضخ والمسافة ونظافة المضخة بعد العمل، لذلك الأفضل الفحص الدوري بدل العدّ بالساعات.", // There is no fixed figure. Life varies with the mix, the pumping pressure and distance, and how well the pump is washed out, so inspect regularly instead of counting hours.
+          en: "There is no fixed figure. Life varies with the mix, the pumping pressure and distance, and how well the pump is washed out, so inspect regularly instead of counting hours.",
+        },
+      },
+      {
+        q: { ar: "ماذا يحدث إذا واصلت الضخ بحلقة قطع متآكلة؟", /* What happens if I keep pumping with a worn cutting ring? */ en: "What happens if I keep pumping with a worn cutting ring?" },
+        a: {
+          ar: "تتلف لوحة النظارة حتى لو كانت جديدة، ولهذا يُستبدلان معًا.", // It damages the spectacle plate, even a new one. That is why the two are replaced together.
+          en: "It damages the spectacle plate, even a new one. That is why the two are replaced together.",
+        },
+      },
     ],
   },
 
@@ -316,6 +408,7 @@ const BASE_GUIDES: Guide[] = [
   {
     slug: "original-vs-alternative-parts",
     date: "2026-11-06",
+    updated: "2026-12-03",
     cluster: "buying",
     title: {
       ar: "قطع الغيار الأصلية والبديلة: ماذا تتأكد منه قبل الشراء", // Original and alternative spare parts: what to check before you buy
@@ -332,6 +425,10 @@ const BASE_GUIDES: Guide[] = [
     intro: {
       ar: "عند شراء قطعة غيار لمعدات الخرسانة ستسمع كلمتي «أصلي» و«بديل». اختيار النوع المناسب يعتمد على القطعة وعلى طبيعة العمل. هذا الدليل يشرح المصطلحات وما يجب فحصه قبل الدفع، أيًّا كان البائع.", // When buying a spare part for concrete equipment you will hear the words "original" and "alternative". Choosing the right type depends on the part and the job. This guide explains the terms and what to check before you pay, whoever the seller is.
       en: "When you buy a spare part for concrete equipment you will hear the words “original” and “alternative”. Choosing the right type depends on the part and on the job. This guide explains the terms and what to check before you pay, whoever the seller is.",
+    },
+    counter: {
+      ar: "كل القطع التي نبيعها أصلية، لذلك هذه الصفحة تنفع غالبًا عندما تشتري من مكان آخر. نصيحتي حينها: اكتب في رسالتك أي نوع تحتاج، وتحقق من العلامة التجارية وبلد الصنع في الرد قبل أن تؤكد. وفي قطع التآكل اسأل عن المادة والصلادة وليس السعر وحده: لوحة أرخص تتآكل أسرع تكلّفك أكثر.", // All the parts we sell are original, so this page is mostly useful when you buy from somewhere else. My advice then: write in your message which type you need, and check the brand and the country of manufacture in the reply before you confirm. And in wear parts ask about the material and the hardness, not the price alone: a cheaper plate that wears out faster costs you more.
+      en: "All the parts we sell are original, so this page is mostly for the times you buy somewhere else. My advice then: say in your message which type you need, and check the brand and country of manufacture in the reply before you confirm. For wear parts, ask about the material and hardness, not only the price: a cheaper plate that wears out sooner costs you more.",
     },
     sections: [
       {
@@ -356,7 +453,7 @@ const BASE_GUIDES: Guide[] = [
         body: [
           {
             ul: [
-              { ar: "تطابق رقم القطعة أو المقاسات مع القطعة القديمة.", /* The part number or dimensions match the old part. */ en: "The part number or dimensions match the old part." },
+              { ar: "تطابق رقم القطعة أو المقاسات مع القطعة القديمة. راجع [كيف تعرف رقم القطعة](/guides/find-part-number/).", /* The part number or dimensions match the old part. See how to find the part number. */ en: "The part number or dimensions match the old part. See [how to find the part number](/guides/find-part-number/)." },
               { ar: "المادة: في قطع التآكل مثل لوحة النظارة وحلقة القطع تحدد صلادة المعدن عمر القطعة، فاسأل عن المادة.", /* Material: in wear parts such as the spectacle plate and cutting ring, the hardness of the metal sets the part's life, so ask about the material. */ en: "Material: in wear parts such as the spectacle plate and cutting ring, the hardness of the metal sets the part's life, so ask about the material." },
               { ar: "نوع الأختام ومادتها ومقاسها الدقيق.", /* Seal type, material and exact size. */ en: "Seal type, material and exact size." },
               { ar: "بلد الصنع والماركة وعلامات التغليف.", /* Country of manufacture, brand and packaging marks. */ en: "Country of manufacture, brand and packaging marks." },
@@ -377,18 +474,28 @@ const BASE_GUIDES: Guide[] = [
           {
             ul: [
               {
-                ar: "الأجزاء الداخلية للمضخات والمحركات الهيدروليكية ووحدات التحكم: الأصلي أضمن ما لم يثبت لك بديل موثوق لهذه القطعة تحديدًا.", // Internals of hydraulic pumps and motors and control units: original is the safer choice unless you have a proven alternative for that exact part.
-                en: "Internals of hydraulic pumps and motors, and control units: original is the safer choice unless you have a proven alternative for that exact part.",
+                ar: "الأجزاء الداخلية للمضخات والمحركات الهيدروليكية ووحدات التحكم: الأصلي أضمن ما لم يثبت لك بديل موثوق لهذه القطعة تحديدًا. راجع [كيف تقرأ رموز المضخات الهيدروليكية](/guides/hydraulic-pump-motor-codes/).", // Internals of hydraulic pumps and motors and control units: original is the safer choice unless you have a proven alternative for that exact part. See how to read hydraulic pump codes.
+                en: "Internals of hydraulic pumps and motors, and control units: original is the safer choice unless you have a proven alternative for that exact part. See [how to read hydraulic pump codes](/guides/hydraulic-pump-motor-codes/).",
               },
               {
-                ar: "القطع المستهلكة مثل الأنابيب والخراطيم والفلاتر وحلقات O: توجد بدائل جيدة كثيرة، والمقارنة بين السعر والعمر المتوقع هي المعيار.", // Consumables such as pipes, hoses, filters and O-rings: there are many good alternatives, and the comparison is price against expected life.
-                en: "Consumables such as pipes, hoses, filters and O-rings: there are many good alternatives, and the comparison is price against expected life.",
+                ar: "القطع المستهلكة مثل الأنابيب والخراطيم والفلاتر وحلقات O: توجد بدائل جيدة كثيرة، والمقارنة بين السعر والعمر المتوقع هي المعيار. راجع [فلاتر الهيدروليك](/guides/hydraulic-filters-concrete-pump/).", // Consumables such as pipes, hoses, filters and O-rings: there are many good alternatives, and the comparison is price against expected life. See hydraulic filters.
+                en: "Consumables such as pipes, hoses, filters and O-rings: there are many good alternatives, and the comparison is price against expected life. See [hydraulic filters](/guides/hydraulic-filters-concrete-pump/).",
               },
               {
-                ar: "قطع التآكل: قارن الصلادة والمادة وليس السعر وحده، فالقطعة الأرخص التي تتآكل أسرع قد تكلفك أكثر.", // Wear parts: compare hardness and material, not price alone; a cheaper part that wears faster can cost you more.
-                en: "Wear parts: compare hardness and material, not price alone. A cheaper part that wears out faster can cost you more.",
+                ar: "قطع التآكل: قارن الصلادة والمادة وليس السعر وحده، فالقطعة الأرخص التي تتآكل أسرع قد تكلفك أكثر. راجع [قطع التآكل](/category/wear/) و[دليل قطع التآكل](/guides/pump-wear-parts/).", // Wear parts: compare hardness and material, not price alone; a cheaper part that wears faster can cost you more. See wear parts and the wear parts guide.
+                en: "Wear parts: compare hardness and material, not price alone. A cheaper part that wears out faster can cost you more. See [wear parts](/category/wear/) and the [wear parts guide](/guides/pump-wear-parts/).",
               },
             ],
+          },
+          {
+            table: {
+              head: [{ ar: "نوع القطعة", /* Part type */ en: "Part type" }, { ar: "الأنسب عادةً", /* Usually the better fit */ en: "Usually the better fit" }, { ar: "ما تقارنه", /* What to compare */ en: "What to compare" }],
+              rows: [
+                [{ ar: "الأجزاء الداخلية للمضخات والمحركات الهيدروليكية ووحدات التحكم", /* Internals of hydraulic pumps and motors, and control units */ en: "Internals of hydraulic pumps and motors, and control units" }, { ar: "الأصلي، ما لم يثبت لك بديل موثوق لهذه القطعة تحديدًا", /* Original, unless you have a proven alternative for that exact part */ en: "Original, unless you have a proven alternative for that exact part" }, { ar: "رقم القطعة وتوافقها مع موديل آلتك", /* Part number and fit for your model */ en: "Part number and fit for your model" }],
+                [{ ar: "الأنابيب والخراطيم والفلاتر وحلقات O", /* Pipes, hoses, filters and O-rings */ en: "Pipes, hoses, filters and O-rings" }, { ar: "توجد بدائل جيدة كثيرة", /* Many good alternatives exist */ en: "Many good alternatives exist" }, { ar: "السعر مقابل العمر المتوقع", /* Price against expected life */ en: "Price against expected life" }],
+                [{ ar: "قطع التآكل (لوحة النظارة وحلقة القطع)", /* Wear parts (spectacle plate and cutting ring) */ en: "Wear parts (spectacle plate and cutting ring)" }, { ar: "يختلف حسب القطعة، ولا تختر بالسعر وحده", /* Depends on the part; do not choose on price alone */ en: "Depends on the part; do not choose on price alone" }, { ar: "المادة والصلادة", /* Material and hardness */ en: "Material and hardness" }],
+              ],
+            },
           },
         ],
       },
@@ -397,8 +504,8 @@ const BASE_GUIDES: Guide[] = [
         body: [
           {
             p: {
-              ar: `جميع القطع التي نبيعها أصلية. ومع أي مورّد آخر، اذكر في رسالتك هل تحتاج قطعة الشركة المصنّعة نفسها أم يكفيك بديل متوافق، وراجع في الرد ماركة القطعة وبلد صنعها قبل التأكيد. أرسل رقم القطعة أو صورتها على واتساب ${wa}.`, // In your message say whether you need the machine maker's own part or a compatible alternative is enough, and check the part's brand and country of manufacture in the reply before confirming. Send the part number or a photo on WhatsApp.
-              en: `All the parts we sell are original. With any other supplier, say in your message whether you need the machine maker's own part or whether a compatible alternative is enough, and check the part's brand and country of manufacture in the reply before you confirm. Send the part number or a photo on WhatsApp at ${wa}.`,
+              ar: `جميع القطع التي نبيعها أصلية. ومع أي مورّد آخر، اذكر في رسالتك هل تحتاج قطعة الشركة المصنّعة نفسها أم يكفيك بديل متوافق، وراجع في الرد ماركة القطعة وبلد صنعها قبل التأكيد. أرسل رقم القطعة أو صورتها على واتساب ${wa}. ولمقارنة الموردين راجع [كيف تختار مورّد قطع غيار مضخات الخرسانة](/guides/choose-spare-parts-supplier-riyadh/).`, // In your message say whether you need the machine maker's own part or a compatible alternative is enough, and check the part's brand and country of manufacture in the reply before confirming. Send the part number or a photo on WhatsApp. To compare suppliers, see how to choose a supplier.
+              en: `All the parts we sell are original. With any other supplier, say in your message whether you need the machine maker's own part or whether a compatible alternative is enough, and check the part's brand and country of manufacture in the reply before you confirm. Send the part number or a photo on WhatsApp at ${wa}. To compare suppliers, see [how to choose a supplier](/guides/choose-spare-parts-supplier-riyadh/).`,
             },
           },
         ],
@@ -421,6 +528,27 @@ const BASE_GUIDES: Guide[] = [
           en: "An original part carries the machine maker's number and packaging. If you are unsure, ask the seller directly where the part comes from.",
         },
       },
+      {
+        q: { ar: "ماذا تعني كلمة OEM؟", /* What does OEM mean? */ en: "What does OEM mean?" },
+        a: {
+          ar: "قطعة تصنعها الشركة المصنّعة للآلة أو تصنع لها، وتحمل رقمها المرجعي.", // A part made by, or for, the machine maker and carrying the maker's reference number.
+          en: "A part made by, or for, the machine maker and carrying the maker's reference number.",
+        },
+      },
+      {
+        q: { ar: "هل القطع التي تبيعونها أصلية؟", /* Are the parts you sell original? */ en: "Are the parts you sell original?" },
+        a: {
+          ar: "نعم، جميع القطع التي نبيعها أصلية. أرسل رقم القطعة أو صورتها على واتساب لنرد عليك بالسعر والتوفر.", // Yes, all the parts we sell are original. Send the part number or a photo on WhatsApp and we reply with the price and availability.
+          en: "Yes, all the parts we sell are original. Send the part number or a photo on WhatsApp and we reply with the price and availability.",
+        },
+      },
+      {
+        q: { ar: "ماذا أتأكد منه في قطعة التآكل قبل الشراء؟", /* What should I check on a wear part before buying? */ en: "What should I check on a wear part before buying?" },
+        a: {
+          ar: "المادة والصلادة، إضافةً إلى رقم القطعة والمقاسات، لأن صلادة المعدن هي التي تحدد عمر القطعة.", // The material and hardness, as well as the part number and dimensions, because the hardness of the metal sets the life of the part.
+          en: "The material and hardness, as well as the part number and dimensions, because the hardness of the metal sets the life of the part.",
+        },
+      },
     ],
   },
 
@@ -428,6 +556,7 @@ const BASE_GUIDES: Guide[] = [
   {
     slug: "how-to-order",
     date: "2026-11-06",
+    updated: "2026-12-03",
     cluster: "buying",
     title: {
       ar: "كيف تطلب قطع الغيار من بيت المنتج في الرياض", // How to order spare parts from Product House in Riyadh
@@ -445,6 +574,10 @@ const BASE_GUIDES: Guide[] = [
       ar: "لا نعرض الأسعار على الموقع، ونرد بالسعر عند الطلب. هذه خطوات الطلب من أول رسالة إلى استلام القطعة.", // We do not show prices on the site; we reply with the price on request. These are the steps from your first message to receiving the part.
       en: "We do not publish prices on the site; we reply with the price on request. These are the steps from your first message to receiving the part.",
     },
+    counter: {
+      ar: "الطلبات تمشي بسلاسة أكثر عندما تصلنا بصورة للقطعة ولوحة بيانات الآلة. أرسلهما على واتساب ونرد عليك بالسعر والتوفر. وإذا احتجت عدة قطع فاستخدم قائمة طلب السعر في الموقع وأرسلها كلها في رسالة واحدة. وإذا لم تكن القطعة عندنا فنحن نوفّرها، ومدة ذلك تختلف حسب القطعة ونذكرها لك في ردنا.", // Orders go more smoothly when they reach us with a photo of the part and the machine's data plate. Send both on WhatsApp and we reply with the price and availability. If you need several parts, use the price-request list on the site and send them all in one message. And if the part is not with us, we source it; how long that takes differs by part and we state it in our reply.
+      en: "Orders go smoothest when they arrive with a photo of the part and the machine's data plate. Send both on WhatsApp and we reply with price and availability. If you need several parts, use the price-request list on the site and send them in one message. If we don't have the part, we source it; how long that takes depends on the part, and we say so in our reply.",
+    },
     sections: [
       {
         h: { ar: "خطوات الطلب", /* Steps to order */ en: "Steps to order" },
@@ -452,12 +585,12 @@ const BASE_GUIDES: Guide[] = [
           {
             ol: [
               {
-                ar: "ابحث في الكتالوج بالاسم أو بالرقم، أو اختر آلتك من صفحة «الآلات والعلامات». إن لم تجد القطعة فصوّرها فقط.", // Search the catalogue by name or number, or pick your machine on the Machines page. If you cannot find the part, just photograph it.
-                en: "Search the catalogue by name or number, or pick your machine on the Machines page. If you cannot find the part, just photograph it.",
+                ar: "ابحث في [الكتالوج](/catalog/) بالاسم أو بالرقم، أو اختر آلتك من صفحة [الآلات والعلامات](/machines/). إن لم تجد القطعة فصوّرها فقط. وراجع [كيف تعرف رقم القطعة](/guides/find-part-number/).", // Search the catalogue by name or number, or pick your machine on the Machines page. If you cannot find the part, just photograph it.
+                en: "Search the [catalogue](/catalog/) by name or number, or pick your machine on the [Machines and brands](/machines/) page. If you cannot find the part, just photograph it. See also [how to find the part number](/guides/find-part-number/).",
               },
               {
-                ar: `أرسل رقم القطعة أو صورتها على واتساب ${wa}. يمكنك أيضًا تجميع عدة قطع في قائمة طلب السعر على الموقع وإرسالها برسالة واحدة.`, // Send the part number or a photo on WhatsApp. You can also collect several parts in the price-request list on the site and send them in one message.
-                en: `Send the part number or a photo on WhatsApp at ${wa}. You can also collect several parts in the price-request list on the site and send them in one message.`,
+                ar: `أرسل رقم القطعة أو صورتها على واتساب ${wa}. يمكنك أيضًا تجميع عدة قطع في [قائمة طلب السعر](/quote/) على الموقع وإرسالها برسالة واحدة.`, // Send the part number or a photo on WhatsApp. You can also collect several parts in the price-request list on the site and send them in one message.
+                en: `Send the part number or a photo on WhatsApp at ${wa}. You can also collect several parts in the [price-request list](/quote/) on the site and send them in one message.`,
               },
               {
                 ar: "نرد عليك بالسعر والتوفر.", // We reply with the price and availability.
@@ -472,12 +605,32 @@ const BASE_GUIDES: Guide[] = [
         ],
       },
       {
+        h: { ar: "ملخص سريع", /* At a glance */ en: "At a glance" },
+        body: [
+          {
+            table: {
+              head: [{ ar: "البند", /* Item */ en: "Item" }, { ar: "التفاصيل", /* Detail */ en: "Detail" }],
+              rows: [
+                [{ ar: "السعر", /* Price */ en: "Price" }, { ar: "عند الطلب. أرسل رقم القطعة أو صورتها على واتساب.", /* On request. Send the part number or a photo on WhatsApp. */ en: "On request. Send the part number or a photo on WhatsApp." }],
+                [{ ar: "الحد الأدنى للطلب", /* Minimum order */ en: "Minimum order" }, { ar: "لا يوجد", /* None */ en: "None" }],
+                [{ ar: "طرق الدفع", /* Payment */ en: "Payment" }, { ar: "جميع طرق الدفع", /* All payment methods */ en: "All payment methods" }],
+                [{ ar: "الفاتورة", /* Invoice */ en: "Invoice" }, { ar: "فاتورة ضريبية", /* VAT invoice */ en: "VAT invoice" }],
+                [{ ar: "قطعة لا تناسب آلتك", /* A part that does not fit your machine */ en: "A part that does not fit your machine" }, { ar: "إرجاع أو استبدال", /* Return or exchange */ en: "Return or exchange" }],
+                [{ ar: "قطعة غير موجودة في الكتالوج", /* A part that is not in the catalogue */ en: "A part that is not in the catalogue" }, { ar: "نوفّرها، والمدة تختلف حسب القطعة", /* We source it; the time depends on the part */ en: "We source it; the time depends on the part" }],
+                [{ ar: "التوصيل", /* Delivery */ en: "Delivery" }, { ar: "داخل الرياض وخارجها. التكلفة والمدة تختلف حسب المدينة والقطعة، ونؤكدها لك على واتساب.", /* Inside and outside Riyadh. Cost and time depend on the city and the part, and we confirm them on WhatsApp. */ en: "Inside and outside Riyadh. Cost and time depend on the city and the part, and we confirm them on WhatsApp." }],
+                [{ ar: "الاستلام من المحل", /* Collection from the shop */ en: "Collection from the shop" }, { ar: `${SITE.address.ar}. ${SITE.hours.ar}.`, /* ${SITE.address.en}. ${SITE.hours.en}. */ en: `${SITE.address.en}. ${SITE.hours.en}.` }],
+              ],
+            },
+          },
+        ],
+      },
+      {
         h: { ar: "التوصيل", /* Delivery */ en: "Delivery" },
         body: [
           {
             p: {
-              ar: "نوفّر التوصيل داخل الرياض وخارجها. اكتب لنا المدينة على واتساب لنؤكد لك الطريقة.", // We deliver inside and outside Riyadh. Tell us the city on WhatsApp and we confirm how.
-              en: "We deliver inside and outside Riyadh. Tell us your city on WhatsApp and we confirm how.",
+              ar: "نوفّر التوصيل داخل الرياض وخارجها. اكتب لنا المدينة على واتساب لنؤكد لك الطريقة. التكلفة والمدة تختلف حسب المدينة والقطعة، ونؤكدها لك قبل التوصيل.", // We deliver inside and outside Riyadh. Tell us the city on WhatsApp and we confirm how. Cost and time depend on the city and the part, and we confirm them with you before delivery.
+              en: "We deliver inside and outside Riyadh. Tell us your city on WhatsApp and we confirm how. Delivery cost and time depend on the city and the part, and we confirm them with you before delivery.",
             },
           },
         ],
@@ -509,6 +662,12 @@ const BASE_GUIDES: Guide[] = [
               en: "We serve contractors, concrete plants, rental companies, workshops and mechanics.",
             },
           },
+          {
+            p: {
+              ar: "للضمان والإرجاع والدفع والفواتير راجع [الأسئلة الشائعة](/faq/). وللموقع على الخريطة راجع صفحة [التواصل](/contact/).", // For warranty, returns, payment and invoices, see the [frequently asked questions](/faq/). For the map and directions, see the [contact page](/contact/).
+              en: "For warranty, returns, payment and invoices, see the [frequently asked questions](/faq/). For the map and directions, see the [contact page](/contact/).",
+            },
+          },
         ],
       },
     ],
@@ -527,6 +686,34 @@ const BASE_GUIDES: Guide[] = [
         a: {
           ar: "نعم، نوفّر التوصيل داخل الرياض وخارجها. اكتب لنا المدينة على واتساب لنؤكد لك الطريقة.",
           en: "Yes, we deliver inside and outside Riyadh. Tell us your city on WhatsApp and we confirm how.",
+        },
+      },
+      {
+        q: { ar: "هل يوجد حد أدنى للطلب؟", /* Is there a minimum order? */ en: "Is there a minimum order?" },
+        a: {
+          ar: "لا، لا يوجد حد أدنى للطلب.", // No, there is no minimum order.
+          en: "No, there is no minimum order.",
+        },
+      },
+      {
+        q: { ar: "هل تجلبون قطعة غير موجودة في الكتالوج؟", /* Can you get a part that is not in the catalogue? */ en: "Can you get a part that is not in the catalogue?" },
+        a: {
+          ar: "نعم، نوفّر قطعًا غير موجودة في الكتالوج. المدة تختلف حسب القطعة، فأرسل لنا رقمها أو صورتها على واتساب.", // Yes, we source parts that are not in the catalogue. The time depends on the part, so send us its number or a photo on WhatsApp.
+          en: "Yes, we source parts that are not in the catalogue. The time depends on the part, so send us its number or a photo on WhatsApp.",
+        },
+      },
+      {
+        q: { ar: "هل أقدر أرجّع القطعة أو أبدّلها إذا لم تناسب؟", /* Can I return or exchange a part if it does not fit? */ en: "Can I return or exchange a part if it does not fit?" },
+        a: {
+          ar: "نعم، يمكنك إرجاع القطعة أو استبدالها إذا لم تناسب آلتك.", // Yes, you can return or exchange the part if it does not fit your machine.
+          en: "Yes, you can return or exchange the part if it does not fit your machine.",
+        },
+      },
+      {
+        q: { ar: "ما طرق الدفع، وهل تصدرون فاتورة ضريبية؟", /* Which payment methods do you accept, and do you issue VAT invoices? */ en: "Which payment methods do you accept, and do you issue VAT invoices?" },
+        a: {
+          ar: "نقبل جميع طرق الدفع، ونصدر فاتورة ضريبية.", // We accept all payment methods, and we issue a VAT invoice.
+          en: "We accept all payment methods, and we issue a VAT invoice.",
         },
       },
     ],
