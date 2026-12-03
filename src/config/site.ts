@@ -37,10 +37,10 @@ export const SITE = {
     placeEn: "Al Khalidiyyah, Riyadh",
     years: 6,
     photo: "/img/sahal-sm.webp", // face crop, 320x320, for the bio box
-    photoFull: "/img/sahal.webp", // 2048x2048, behind the shop counter; sent in the Person structured data
+    photoFull: "/img/sahal.webp", // 2048x2048, at the shop counter; sent in the Person structured data
     photoAlt: {
-      ar: "سهل خلف الكاونتر في مؤسسة بيت المنتج للتجارة، الرياض", // Sahal behind the counter at Product House Trading Est., Riyadh
-      en: "Sahal behind the counter at Product House Trading Est., Riyadh",
+      ar: "سهل عند الكاونتر في مؤسسة بيت المنتج للتجارة، الرياض", // Sahal at the counter of Product House Trading Est., Riyadh
+      en: "Sahal at the counter of Product House Trading Est., Riyadh",
     },
     bio: {
       ar: "لدى سهل ست سنوات من الخبرة في قطع غيار المعدات، عمل خلالها في عدة ورش وشركات ذات صلة قبل أن ينضم إلى مؤسسة بيت المنتج للتجارة. يساعد العملاء في تحديد القطعة الصحيحة من رقم القطعة أو لوحة البيانات أو الصورة. ومقرّه حي الخالدية في الرياض.", // Sahal has six years of experience in machinery spare parts, working in several related workshops and businesses before joining Product House Trading Est. He helps customers identify the right part from a part number, a data plate or a photo. He is based in the Al Khalidiyyah district of Riyadh.
