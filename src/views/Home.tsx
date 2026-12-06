@@ -14,7 +14,7 @@ import StatsOdometer from "@/components/StatsOdometer";
 import { STATS, yearsInBusiness } from "@/config/stats";
 import { SITE, type Lang } from "@/config/site";
 import { DICT } from "@/i18n/dict";
-import { BRAND_LOGOS, isMachineOem, logoForTag } from "@/lib/brands";
+import { BRAND_LOGOS, isMachineOem, logoForTag, logoSize } from "@/lib/brands";
 import { PRODUCTS, categoryCounts, label, tagCounts } from "@/lib/catalog";
 import { href, telLink, waLink } from "@/lib/links";
 import { jsonLdScript, pageMeta, storeJsonLd, websiteJsonLd } from "@/lib/seo";
@@ -103,7 +103,7 @@ export default function Home({ lang }: { lang: Lang }) {
             {[...BRAND_LOGOS, ...BRAND_LOGOS].map((b, i) => (
               // eslint-disable-next-line @next/next/no-img-element
               <span key={i} className={b.big ? "brand-cell brand-cell-big" : "brand-cell"} style={b.tile ? { background: b.tile } : undefined}>
-                <img src={`/brands/${b.file}`} alt="" loading="lazy" />
+                <img src={`/brands/${b.file}`} alt="" loading="lazy" {...logoSize(b.file)} />
               </span>
             ))}
           </div>

@@ -7,7 +7,7 @@ import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { catCover, MACHINE_PHOTO, photo } from "@/config/photos";
 import type { Lang } from "@/config/site";
 import { DICT } from "@/i18n/dict";
-import { logoForTag } from "@/lib/brands";
+import { logoForTag, logoSize } from "@/lib/brands";
 import { label, type Named } from "@/lib/taxonomy";
 import { href, waLink } from "@/lib/links";
 
@@ -125,7 +125,7 @@ export function BrandCard({ lang, t }: { lang: Lang; t: Counted }) {
         ) : logo ? (
           <span className="brand-tile" style={logo.tile ? { background: logo.tile } : undefined}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/brands/${logo.file}`} alt="" loading="lazy" />
+            <img src={`/brands/${logo.file}`} alt="" loading="lazy" {...logoSize(logo.file)} />
           </span>
         ) : (
           <span className="brand-tile brand-tile-mono" aria-hidden>

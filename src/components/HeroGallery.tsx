@@ -15,6 +15,21 @@ const N = HERO_IMAGES.length;
 export default function HeroGallery({ lang }: { lang: Lang }) {
   const [active, setActive] = useState(0);
   const [held, setHeld] = useState(false);
+  // The other scenes stack on top of the first, so the browser would download them right away and slow the first one down. They load after the page has finished loading.
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    let t = 0;
+    const go = () => {
+      t = window.setTimeout(() => setReady(true), 800);
+    };
+    if (document.readyState === "complete") go();
+    else window.addEventListener("load", go, { once: true });
+    return () => {
+      window.removeEventListener("load", go);
+      window.clearTimeout(t);
+    };
+  }, []);
 
   useEffect(() => {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -39,13 +54,13 @@ export default function HeroGallery({ lang }: { lang: Lang }) {
           <figure key={im.id} className="hg-slide" data-on={i === active ? "" : undefined} aria-hidden={i !== active}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={im.lg}
-              srcSet={`${im.sm} ${im.wSm}w, ${im.lg} ${im.wLg}w`}
-              sizes="(min-width: 1024px) 92vw, (min-width: 640px) 100vw, 180vw"
+              src={i === 0 || ready ? im.lg : undefined}
+              srcSet={i === 0 || ready ? `${im.sm} ${im.wSm}w, ${im.md} ${im.wMd}w, ${im.lg} ${im.wLg}w` : undefined}
+              sizes="(min-width: 1024px) 92vw, 160vw"
               width={im.wLg}
               height={im.hLg}
               alt={im.alt[lang]}
-              loading={i === 0 ? "eager" : "lazy"}
+              loading={i === 0 ? "eager" : undefined}
               fetchPriority={i === 0 ? "high" : undefined}
               decoding="async"
               draggable={false}

@@ -43,6 +43,42 @@ const EXTRA_LOGOS = [
   { file: "oli.webp", slug: "oli" }, // supplied by the owner
 ];
 
+/** Width and height of each logo file (SVGs: same shape, 200 wide). Set on the img tags so the page reserves the space before the logo loads. */
+const LOGO_SIZE: Record<string, [number, number]> = {
+  "atlas.svg": [200, 60],
+  "bosch.svg": [200, 45],
+  "caterpillar.svg": [200, 36],
+  "cifa.webp": [360, 136],
+  "danfoss.svg": [200, 78],
+  "doosan.svg": [200, 94],
+  "everdigm.webp": [320, 153],
+  "fag.webp": [320, 111],
+  "hydac.svg": [200, 14],
+  "junjin.webp": [200, 45],
+  "koyo.webp": [248, 124],
+  "mennekes.svg": [200, 26],
+  "mitsubishi.svg": [200, 172],
+  "nsk.svg": [200, 68],
+  "oli.webp": [145, 88],
+  "parker.svg": [200, 77],
+  "putzmeister.svg": [200, 226],
+  "rexroth.svg": [200, 79],
+  "sany.svg": [200, 53],
+  "schneider.svg": [200, 59],
+  "schwing.svg": [200, 63],
+  "sicoma.webp": [320, 56],
+  "siemens.svg": [200, 32],
+  "skf.svg": [200, 48],
+  "teka.webp": [320, 124],
+  "toyota.svg": [200, 35],
+  "zenith.webp": [200, 77],
+  "zoomlion.svg": [200, 67],
+};
+export const logoSize = (file: string): { width: number; height: number } | undefined => {
+  const d = LOGO_SIZE[file];
+  return d ? { width: d[0], height: d[1] } : undefined;
+};
+
 export const logoForTag = (slug: string): { file: string; tile?: string } | undefined =>
   BRAND_LOGOS.find((b) => b.file.replace(/\.\w+$/, "") === slug) ?? EXTRA_LOGOS.find((b) => b.slug === slug);
 
